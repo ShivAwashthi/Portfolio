@@ -1,4 +1,4 @@
-import React from 'react'
+import React from "react";
 
 const Product = () => {
   const projects = [
@@ -7,82 +7,117 @@ const Product = () => {
       description:
         "Developed using OpenCV and Deep Learning to identify and verify individuals in real-time with high accuracy.",
       tech: ["Python", "OpenCV", "Deep Learning"],
+      github: "#",
+      live: "#",
+      image: "https://via.placeholder.com/400x250",
     },
     {
       title: "Blogify",
       description:
         "Full-stack blogging platform with secure authentication, image uploads, and CRUD operations using MERN stack.",
       tech: ["React", "Node.js", "MongoDB", "JWT"],
+      github: "#",
+      live: "#",
+      image: "https://via.placeholder.com/400x250",
     },
     {
-      title: "AgriPredict (Crop Recommendation System)",
+      title: "AgriPredict",
       description:
-        "Machine learning-based system that suggests optimal crops based on soil nutrients, weather conditions, and environmental factors.",
-      tech: ["Python", "Machine Learning", "Pandas", "Scikit-learn"],
+        "ML-based system recommending crops using soil & weather data.",
+      tech: ["Python", "ML", "Pandas", "Sklearn"],
+      github: "#",
+      live: "#",
+      image: "https://via.placeholder.com/400x250",
     },
     {
-      title: "Fitness App (Full Stack Java)",
+      title: "Fitness App",
       description:
-        "Developed a fitness tracking application with user authentication, workout plans, and progress tracking using Spring Boot and MySQL.",
-      tech: ["Java", "Spring Boot", "MySQL", "REST API"],
+        "Full-stack Java app with authentication, workout tracking, and progress monitoring.",
+      tech: ["Java", "Spring Boot", "MySQL"],
+      github: "#",
+      live: "#",
+      image: "https://via.placeholder.com/400x250",
     },
-  ]
+  ];
 
   return (
-    <div className="min-h-screen px-6 py-10 bg-gray-900 text-white">
+    <div className="min-h-screen px-6 py-12 bg-gradient-to-br from-gray-900 to-black text-white">
 
       {/* Heading */}
-      <h1 className="text-4xl font-extrabold text-center mb-10 bg-gradient-to-r from-blue-400 to-purple-500 text-transparent bg-clip-text">
+      <h1 className="text-4xl md:text-5xl font-extrabold text-center mb-12 bg-gradient-to-r from-blue-400 to-purple-500 text-transparent bg-clip-text">
         My Projects 🚀
       </h1>
 
-      {/* Project Grid */}
-      <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      {/* Grid */}
+      <div className="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto">
 
         {projects.map((project, index) => (
           <div
             key={index}
-            className="bg-gray-800 p-6 rounded-2xl shadow-lg hover:scale-105 transition duration-300"
+            className="bg-white/5 backdrop-blur-lg rounded-2xl overflow-hidden shadow-lg hover:scale-105 hover:shadow-blue-500/20 transition duration-300"
           >
-            {/* Title */}
-            <h2 className="text-2xl font-semibold mb-3 text-blue-400">
-              {project.title}
-            </h2>
 
-            {/* Description */}
-            <p className="text-gray-300 mb-4">
-              {project.description}
-            </p>
+            {/* Image */}
+            <div className="relative group">
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-52 object-cover"
+              />
 
-            {/* Tech Stack */}
-            <div className="flex flex-wrap gap-2 mb-4">
-              {project.tech.map((tech, i) => (
-                <span
-                  key={i}
-                  className="bg-gray-700 px-3 py-1 rounded-full text-sm"
+              {/* Overlay */}
+              <div className="absolute inset-0 bg-black/70 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition">
+
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-blue-500 px-4 py-2 rounded-lg text-sm hover:bg-blue-600"
                 >
-                  {tech}
-                </span>
-              ))}
+                  GitHub
+                </a>
+
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-green-500 px-4 py-2 rounded-lg text-sm hover:bg-green-600"
+                >
+                  Live
+                </a>
+
+              </div>
             </div>
 
-            {/* Buttons */}
-            <div className="flex gap-4">
-              <button className="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-lg text-sm">
-                GitHub
-              </button>
+            {/* Content */}
+            <div className="p-6">
+              <h2 className="text-2xl font-semibold mb-2 text-blue-400">
+                {project.title}
+              </h2>
 
-              <button className="border border-gray-400 hover:bg-gray-700 px-4 py-2 rounded-lg text-sm">
-                Live Demo
-              </button>
+              <p className="text-gray-300 mb-4">
+                {project.description}
+              </p>
+
+              {/* Tech */}
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map((tech, i) => (
+                  <span
+                    key={i}
+                    className="bg-gray-700 px-3 py-1 rounded-full text-sm hover:scale-110 transition"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
+
           </div>
         ))}
 
       </div>
-
     </div>
-  )
-}
+  );
+};
 
-export default Product
+export default Product;

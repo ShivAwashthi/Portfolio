@@ -1,3 +1,4 @@
+
 import React from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -11,13 +12,12 @@ const App = () => {
   return (
     <>
       <Header />
-      <div className='text-white'>
+      <div className="text-white">
         <Routes>
-          <Route path='/' element={<Home />} />   {/* Default route */}
-          <Route path='/home' element={<Home />} />
-          <Route path='/about' element={<About />} />
-          <Route path='/contact' element={<Contact />} />
-          <Route path='/product' element={<Product />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/product" element={<Product />} />
         </Routes>
       </div>
       <Footer />
